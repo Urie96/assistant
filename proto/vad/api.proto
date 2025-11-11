@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package vad;
+
+option go_package = "github.com/urie96/assistant/proto/vad";
+
+service VADService {
+  rpc Detect(stream DetectRequest) returns (stream DetectResponse) {}
+}
+
+enum AudioEncode {
+  PCM = 0;
+  OPUS = 1;
+}
+
+message DetectRequest {
+  AudioEncode audio_encode = 1;
+}
+
+message DetectResponse {
+  int64 prob = 1;
+}
