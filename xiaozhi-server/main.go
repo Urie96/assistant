@@ -1,22 +1,3 @@
-/*
- *
- * Copyright 2015 gRPC authors.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- *
- */
-
-// Package main implements a client for Greeter service.
 package main
 
 import (
@@ -26,13 +7,12 @@ import (
 	"os"
 	"time"
 
-	pb "github.com/urie96/assistant/proto/vad"
+	pb "github.com/urie96/assistant/xiaozhi-server/pb"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
 )
 
 func main() {
-	// Set up a connection to the server.
 	vad_sock_path := os.Getenv("VAD_SOCK_PATH")
 	if vad_sock_path == "" {
 		panic("VAD_SOCK_PATH not set")
@@ -52,7 +32,7 @@ func main() {
 		log.Fatalf("could not greet: %v", err)
 	}
 	stream.Send(&pb.DetectRequest{
-		AudioEncode: 1,
+		Encode: 1,
 	})
 	stream.CloseSend()
 	resp, err := stream.Recv()

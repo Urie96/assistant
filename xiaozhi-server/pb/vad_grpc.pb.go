@@ -2,7 +2,7 @@
 // versions:
 // - protoc-gen-go-grpc v1.5.1
 // - protoc             v5.29.4
-// source: vad/api.proto
+// source: vad.proto
 
 package vad
 
@@ -111,5 +111,5 @@ var VADService_ServiceDesc = grpc.ServiceDesc{
 			ClientStreams: true,
 		},
 	},
-	Metadata: "vad/api.proto",
+	Metadata: "vad.proto",
 }

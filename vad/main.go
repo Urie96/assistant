@@ -11,13 +11,11 @@ import (
 	"google.golang.org/grpc"
 
 	"github.com/urie96/assistant/proto/vad"
+	"github.com/urie96/assistant/vad/config"
 )
 
 func main() {
-	sock_path := os.Getenv("VAD_SOCK_PATH")
-	if sock_path == "" {
-		panic("VAD_SOCK_PATH not set")
-	}
+	sock_path := config.VAD_SOCK_PATH
 	lis, err := net.Listen("unix", sock_path)
 	if err != nil {
 		log.Fatalf("failed to listen: %v", err)

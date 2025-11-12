@@ -14,9 +14,11 @@ enum AudioEncode {
 }
 
 message DetectRequest {
-  AudioEncode audio_encode = 1;
+  AudioEncode encode = 1;
+  int64 sample_rate = 2;
+  bytes data = 3;
 }
 
 message DetectResponse {
-  int64 prob = 1;
+  double prob = 1;
 }

@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.6
 // 	protoc        v5.29.4
-// source: vad/api.proto
+// source: vad.proto
 
 package vad
 
@@ -51,11 +51,11 @@ func (x AudioEncode) String() string {
 }
 
 func (AudioEncode) Descriptor() protoreflect.EnumDescriptor {
-	return file_vad_api_proto_enumTypes[0].Descriptor()
+	return file_vad_proto_enumTypes[0].Descriptor()
 }
 
 func (AudioEncode) Type() protoreflect.EnumType {
-	return &file_vad_api_proto_enumTypes[0]
+	return &file_vad_proto_enumTypes[0]
 }
 
 func (x AudioEncode) Number() protoreflect.EnumNumber {
@@ -64,19 +64,21 @@ func (x AudioEncode) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use AudioEncode.Descriptor instead.
 func (AudioEncode) EnumDescriptor() ([]byte, []int) {
-	return file_vad_api_proto_rawDescGZIP(), []int{0}
+	return file_vad_proto_rawDescGZIP(), []int{0}
 }
 
 type DetectRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	AudioEncode   AudioEncode            `protobuf:"varint,1,opt,name=audio_encode,json=audioEncode,proto3,enum=vad.AudioEncode" json:"audio_encode,omitempty"`
+	Encode        AudioEncode            `protobuf:"varint,1,opt,name=encode,proto3,enum=vad.AudioEncode" json:"encode,omitempty"`
+	SampleRate    int64                  `protobuf:"varint,2,opt,name=sample_rate,json=sampleRate,proto3" json:"sample_rate,omitempty"`
+	Data          []byte                 `protobuf:"bytes,3,opt,name=data,proto3" json:"data,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *DetectRequest) Reset() {
 	*x = DetectRequest{}
-	mi := &file_vad_api_proto_msgTypes[0]
+	mi := &file_vad_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -88,7 +90,7 @@ func (x *DetectRequest) String() string {
 func (*DetectRequest) ProtoMessage() {}
 
 func (x *DetectRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_vad_api_proto_msgTypes[0]
+	mi := &file_vad_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -101,26 +103,40 @@ func (x *DetectRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DetectRequest.ProtoReflect.Descriptor instead.
 func (*DetectRequest) Descriptor() ([]byte, []int) {
-	return file_vad_api_proto_rawDescGZIP(), []int{0}
+	return file_vad_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *DetectRequest) GetAudioEncode() AudioEncode {
+func (x *DetectRequest) GetEncode() AudioEncode {
 	if x != nil {
-		return x.AudioEncode
+		return x.Encode
 	}
 	return AudioEncode_PCM
 }
 
+func (x *DetectRequest) GetSampleRate() int64 {
+	if x != nil {
+		return x.SampleRate
+	}
+	return 0
+}
+
+func (x *DetectRequest) GetData() []byte {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
 type DetectResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Prob          int64                  `protobuf:"varint,1,opt,name=prob,proto3" json:"prob,omitempty"`
+	Prob          float64                `protobuf:"fixed64,1,opt,name=prob,proto3" json:"prob,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *DetectResponse) Reset() {
 	*x = DetectResponse{}
-	mi := &file_vad_api_proto_msgTypes[1]
+	mi := &file_vad_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -132,7 +148,7 @@ func (x *DetectResponse) String() string {
 func (*DetectResponse) ProtoMessage() {}
 
 func (x *DetectResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_vad_api_proto_msgTypes[1]
+	mi := &file_vad_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -145,25 +161,28 @@ func (x *DetectResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DetectResponse.ProtoReflect.Descriptor instead.
 func (*DetectResponse) Descriptor() ([]byte, []int) {
-	return file_vad_api_proto_rawDescGZIP(), []int{1}
+	return file_vad_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *DetectResponse) GetProb() int64 {
+func (x *DetectResponse) GetProb() float64 {
 	if x != nil {
 		return x.Prob
 	}
 	return 0
 }
 
-var File_vad_api_proto protoreflect.FileDescriptor
+var File_vad_proto protoreflect.FileDescriptor
 
-const file_vad_api_proto_rawDesc = "" +
+const file_vad_proto_rawDesc = "" +
 	"\n" +
-	"\rvad/api.proto\x12\x03vad\"D\n" +
-	"\rDetectRequest\x123\n" +
-	"\faudio_encode\x18\x01 \x01(\x0e2\x10.vad.AudioEncodeR\vaudioEncode\"$\n" +
+	"\tvad.proto\x12\x03vad\"n\n" +
+	"\rDetectRequest\x12(\n" +
+	"\x06encode\x18\x01 \x01(\x0e2\x10.vad.AudioEncodeR\x06encode\x12\x1f\n" +
+	"\vsample_rate\x18\x02 \x01(\x03R\n" +
+	"sampleRate\x12\x12\n" +
+	"\x04data\x18\x03 \x01(\fR\x04data\"$\n" +
 	"\x0eDetectResponse\x12\x12\n" +
-	"\x04prob\x18\x01 \x01(\x03R\x04prob* \n" +
+	"\x04prob\x18\x01 \x01(\x01R\x04prob* \n" +
 	"\vAudioEncode\x12\a\n" +
 	"\x03PCM\x10\x00\x12\b\n" +
 	"\x04OPUS\x10\x012E\n" +
@@ -172,26 +191,26 @@ const file_vad_api_proto_rawDesc = "" +
 	"\x06Detect\x12\x12.vad.DetectRequest\x1a\x13.vad.DetectResponse\"\x00(\x010\x01B'Z%github.com/urie96/assistant/proto/vadb\x06proto3"
 
 var (
-	file_vad_api_proto_rawDescOnce sync.Once
-	file_vad_api_proto_rawDescData []byte
+	file_vad_proto_rawDescOnce sync.Once
+	file_vad_proto_rawDescData []byte
 )
 
-func file_vad_api_proto_rawDescGZIP() []byte {
-	file_vad_api_proto_rawDescOnce.Do(func() {
-		file_vad_api_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_vad_api_proto_rawDesc), len(file_vad_api_proto_rawDesc)))
+func file_vad_proto_rawDescGZIP() []byte {
+	file_vad_proto_rawDescOnce.Do(func() {
+		file_vad_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_vad_proto_rawDesc), len(file_vad_proto_rawDesc)))
 	})
-	return file_vad_api_proto_rawDescData
+	return file_vad_proto_rawDescData
 }
 
-var file_vad_api_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_vad_api_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
-var file_vad_api_proto_goTypes = []any{
+var file_vad_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
+var file_vad_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_vad_proto_goTypes = []any{
 	(AudioEncode)(0),       // 0: vad.AudioEncode
 	(*DetectRequest)(nil),  // 1: vad.DetectRequest
 	(*DetectResponse)(nil), // 2: vad.DetectResponse
 }
-var file_vad_api_proto_depIdxs = []int32{
-	0, // 0: vad.DetectRequest.audio_encode:type_name -> vad.AudioEncode
+var file_vad_proto_depIdxs = []int32{
+	0, // 0: vad.DetectRequest.encode:type_name -> vad.AudioEncode
 	1, // 1: vad.VADService.Detect:input_type -> vad.DetectRequest
 	2, // 2: vad.VADService.Detect:output_type -> vad.DetectResponse
 	2, // [2:3] is the sub-list for method output_type
@@ -201,27 +220,27 @@ var file_vad_api_proto_depIdxs = []int32{
 	0, // [0:1] is the sub-list for field type_name
 }
 
-func init() { file_vad_api_proto_init() }
-func file_vad_api_proto_init() {
-	if File_vad_api_proto != nil {
+func init() { file_vad_proto_init() }
+func file_vad_proto_init() {
+	if File_vad_proto != nil {
 		return
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
-			RawDescriptor: unsafe.Slice(unsafe.StringData(file_vad_api_proto_rawDesc), len(file_vad_api_proto_rawDesc)),
+			RawDescriptor: unsafe.Slice(unsafe.StringData(file_vad_proto_rawDesc), len(file_vad_proto_rawDesc)),
 			NumEnums:      1,
 			NumMessages:   2,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
-		GoTypes:           file_vad_api_proto_goTypes,
-		DependencyIndexes: file_vad_api_proto_depIdxs,
-		EnumInfos:         file_vad_api_proto_enumTypes,
-		MessageInfos:      file_vad_api_proto_msgTypes,
+		GoTypes:           file_vad_proto_goTypes,
+		DependencyIndexes: file_vad_proto_depIdxs,
+		EnumInfos:         file_vad_proto_enumTypes,
+		MessageInfos:      file_vad_proto_msgTypes,
 	}.Build()
-	File_vad_api_proto = out.File
-	file_vad_api_proto_goTypes = nil
-	file_vad_api_proto_depIdxs = nil
+	File_vad_proto = out.File
+	file_vad_proto_goTypes = nil
+	file_vad_proto_depIdxs = nil
 }

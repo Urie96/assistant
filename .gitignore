@@ -25,4 +25,6 @@
 go.work
 go.work.sum
 
-# End of https://www.toptal.com/developers/gitignore/api/go
+/models
+
+__pycache__
